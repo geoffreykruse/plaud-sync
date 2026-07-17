@@ -1,0 +1,15 @@
+# Synced transcripts: personal data, never committed
+transcripts/
+*.transcripts/
+
+# Credentials and token caches, defense in depth (the token lives in ~, not here,
+# but block the pattern anyway in case someone points --save-token output locally)
+.plaud*
+*token*.json
+
+# OS and editor noise
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.idea/
