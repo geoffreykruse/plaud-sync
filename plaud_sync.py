@@ -55,6 +55,16 @@ def http(url, method="GET", headers=None, body=None):
         raise SystemExit(f"HTTP {e.code} from {url}: {detail}\n"
                          f"(403/401 can mean Plaud changed its API defenses; "
                          f"diff against sergivalverde/plaud-toolkit.)")
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            raise SystemExit(
+                "TLS certificate verification failed. On macOS with a\n"
+                "python.org Python install, run the certificate installer that\n"
+                "ships with it, then retry:\n"
+                '  open "/Applications/Python 3.XX/Install Certificates.command"\n'
+                "(replace 3.XX with your version), or use the system Python:\n"
+                "  /usr/bin/python3 plaud_sync.py ...")
+        raise SystemExit(f"network error reaching {url}: {e.reason}")
 
 
 def jwt_expiry(token):
